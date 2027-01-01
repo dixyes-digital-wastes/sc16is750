@@ -1,0 +1,9 @@
+.vs
+.vscode
+*.vcxproj.user
+
+ARM64/
+x64/
+tests/build/
+packages/
+artifact-out/

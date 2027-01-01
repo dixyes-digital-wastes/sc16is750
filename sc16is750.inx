@@ -1,0 +1,65 @@
+;
+; sc16is750.inf — NXP SC16IS750 I2C/SPI UART SerCx2 Driver
+; SPDX-License-Identifier: AGPL-3.0-or-later
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = Ports
+ClassGuid   = {4d36e978-e325-11ce-bfc1-08002be10318}
+Provider    = %Provider%
+DriverVer   = ; filled at build time by StampInf
+PnpLockdown = 1
+CatalogFile = sc16is750.cat
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+sc16is750.sys = 1,,
+
+[Manufacturer]
+%Provider% = dixyes,NT$ARCH$.10.0...22621
+
+[dixyes.NT$ARCH$.10.0...22621]
+%Sc16is750.DeviceDesc% = Sc16is750_Install, ACPI\DIXY0101
+%Sc16is750.DeviceDesc% = Sc16is750_Install, ACPI\SC16IS750
+
+[Sc16is750_Install.NT]
+CopyFiles = Sc16is750_CopyFiles
+
+[Sc16is750_CopyFiles]
+sc16is750.sys
+
+[Sc16is750_Install.NT.HW]
+AddReg = Sc16is750_HW.AddReg
+
+[Sc16is750_HW.AddReg]
+HKR,,PortSubClass,1,01
+HKR,,DeviceCharacteristics,0x10001,0x100
+
+[Sc16is750_Install.NT.Services]
+AddService = sc16is750,%SPSVCINST_ASSOCSERVICE%,Sc16is750_Service_Inst
+
+[Sc16is750_Service_Inst]
+DisplayName   = %Sc16is750.SvcDesc%
+ServiceType   = 1               ; SERVICE_KERNEL_DRIVER
+StartType     = 3               ; SERVICE_DEMAND_START
+ErrorControl  = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary = %13%\sc16is750.sys
+
+[Sc16is750_Install.NT.Wdf]
+KmdfService = sc16is750, Sc16is750_wdfsect
+
+[Sc16is750_wdfsect]
+KmdfLibraryVersion = $KMDFVERSION$
+
+[Strings]
+Provider               = "dixyes"
+SPSVCINST_ASSOCSERVICE = 0x00000002
+DiskName               = "sc16is750 Installation Disk"
+Sc16is750.DeviceDesc   = "NXP SC16IS750 I2C/SPI UART"
+Sc16is750.SvcDesc      = "NXP SC16IS750 UART Service"
