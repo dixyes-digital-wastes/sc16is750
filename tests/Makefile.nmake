@@ -1,0 +1,18 @@
+CC = cl
+BUILD_DIR = build
+TEST_BIN = $(BUILD_DIR)\test_sc16is750.exe
+TEST_OBJ = $(BUILD_DIR)\test_sc16is750.obj
+
+CFLAGS = /nologo /std:c11 /W4 /WX /utf-8
+
+all: test
+
+$(TEST_BIN): test_sc16is750.c test_framework.h ..\sc16is750_logic.h
+	@if not exist $(BUILD_DIR) mkdir $(BUILD_DIR)
+	$(CC) $(CFLAGS) /I.. /Fo$(TEST_OBJ) /Fe$(TEST_BIN) test_sc16is750.c
+
+test: $(TEST_BIN)
+	$(TEST_BIN)
+
+clean:
+	@if exist $(BUILD_DIR) rmdir /s /q $(BUILD_DIR)
